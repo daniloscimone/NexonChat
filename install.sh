@@ -69,7 +69,7 @@ case "$(uname -s)" in
 esac
 
 make -C "$ROOT_DIR" clean
-make -C "$ROOT_DIR" -j"$JOBS" ENABLE_RELEASE=1 DISABLE_X11=1
+make -C "$ROOT_DIR" -j"$JOBS" ENABLE_RELEASE=1 DISABLE_X11=1 DISABLE_VI=1
 if [ -n "$INSTALL_PREFIX" ]; then
     make -C "$ROOT_DIR" install ENABLE_RELEASE=1 PREFIX="$INSTALL_PREFIX"
 else

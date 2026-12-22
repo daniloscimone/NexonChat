@@ -1,7 +1,12 @@
 CHECKS_DIR = $(CFG_DIR)/checks
 
 # Check if we want build X11 support
+UNAME_S_FOR_FEATURES = $(shell uname -s)
+ifeq ($(UNAME_S_FOR_FEATURES), Darwin)
+X11 := disabled
+else
 X11 := $(shell if [ -z "$(DISABLE_X11)" ] || [ "$(DISABLE_X11)" = "0" ] ; then echo enabled ; else echo disabled ; fi)
+endif
 ifneq ($(X11), disabled)
     -include $(CHECKS_DIR)/x11.mk
 endif
@@ -13,7 +18,11 @@ ifneq ($(AUDIO), disabled)
 endif
 
 # Check if we want build video support
+ifeq ($(UNAME_S_FOR_FEATURES), Darwin)
+VIDEO := disabled
+else
 VIDEO := $(shell if [ -z "$(DISABLE_VI)" ] || [ "$(DISABLE_VI)" = "0" ] ; then echo enabled ; else echo disabled ; fi)
+endif
 ifneq ($(X11), disabled)
 ifneq ($(AUDIO), disabled)
 ifneq ($(VIDEO), disabled)
