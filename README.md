@@ -1,4 +1,13 @@
-# NexonChat
+# NexonChat 1.0.1
+
+```text
+███╗   ██╗███████╗██╗  ██╗ ██████╗ ███╗   ██╗
+████╗  ██║██╔════╝╚██╗██╔╝██╔═══██╗████╗  ██║
+██╔██╗ ██║█████╗   ╚███╔╝ ██║   ██║██╔██╗ ██║
+██║╚██╗██║██╔══╝   ██╔██╗ ██║   ██║██║╚██╗██║
+██║ ╚████║███████╗██╔╝ ██╗╚██████╔╝██║ ╚████║
+╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
+```
 
 NexonChat is a free, open-source, text-based client for the [Tox](https://tox.chat) peer-to-peer network. It provides end-to-end encrypted messaging without centralized servers, along with file sharing, voice and video calls, audio conferences, group chats, and built-in games.
 
@@ -8,7 +17,15 @@ NexonChat is a free, open-source, text-based client for the [Tox](https://tox.ch
 
 ## Installation
 
-See the [installation instructions](INSTALL.md) for dependencies and build options.
+On macOS (with [Homebrew](https://brew.sh)), Debian/Ubuntu, or Arch Linux, run the installer from the project directory:
+
+```sh
+./install.sh
+```
+
+The script installs the required build dependencies, compiles NexonChat in release mode, and installs it on the system. It may ask for an administrator password. For manual builds and other Linux distributions, see the [installation instructions](INSTALL.md).
+
+NexonChat currently has no native Windows support. An experimental PowerShell installer for WSL is available at [`install-windows.ps1`](install-windows.ps1); it does not produce a native `.exe` and requires Windows 10/11 with virtualization enabled. A native `.exe` will require porting the application and its dependencies to Windows.
 
 ## Usage
 
