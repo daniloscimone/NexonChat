@@ -1,0 +1,19 @@
+#!/bin/sh
+
+set -eux
+
+docker build -t nexonchat/test -f test/Dockerfile .
+if [ -t 1 ]; then
+  docker run \
+    --volume "$PWD/test:/build/nexonchat/test" \
+    --tmpfs /build/nexonchat/test/.tui-test \
+    --rm \
+    -it \
+    nexonchat/test "$@"
+else
+  docker run \
+    --volume "$PWD/test:/build/nexonchat/test" \
+    --tmpfs /build/nexonchat/test/.tui-test \
+    --rm \
+    nexonchat/test "$@"
+fi
