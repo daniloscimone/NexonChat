@@ -17,6 +17,13 @@ test.describe("NexonChat", () => {
     await expect(terminal).toMatchSnapshot();
   });
 
+  test("nexon and chat launch NexonChat", async ({ terminal }) => {
+    terminal.write("nexon --help\r");
+    await expect(terminal.getByText("usage: nexonchat")).toBeVisible(fast);
+    terminal.write("chat --help\r");
+    await expect(terminal.getByText("usage: nexonchat")).toBeVisible(fast);
+  });
+
   test("NexonChat shows intro message", async ({ terminal }) => {
     terminal.write("nexonchat\r");
     await expect(

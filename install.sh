@@ -23,8 +23,11 @@ run_as_root() {
 case "$(uname -s)" in
     Darwin)
         command -v brew >/dev/null 2>&1 || fail "Homebrew non trovato. Installalo da https://brew.sh e riprova."
-        brew install toxcore curl qrencode openal-soft freealut libconfig libpng libnotify pkgconf
+        brew install toxcore curl qrencode openal-soft freealut libconfig libpng libnotify pkgconf ncurses
         INSTALL_PREFIX=$(brew --prefix)
+        export PKG_CONFIG_PATH="$INSTALL_PREFIX/lib/pkgconfig:$INSTALL_PREFIX/opt/toxcore/lib/pkgconfig:$INSTALL_PREFIX/opt/libconfig/lib/pkgconfig:$INSTALL_PREFIX/opt/openal-soft/lib/pkgconfig:$INSTALL_PREFIX/opt/freealut/lib/pkgconfig:$INSTALL_PREFIX/opt/curl/lib/pkgconfig:$INSTALL_PREFIX/opt/libnotify/lib/pkgconfig:/usr/lib/pkgconfig:/opt/X11/lib/pkgconfig"
+        export CPATH="$INSTALL_PREFIX/include:$INSTALL_PREFIX/opt/toxcore/include:$INSTALL_PREFIX/opt/openal-soft/include:$INSTALL_PREFIX/opt/freealut/include:${CPATH:-}"
+        export LIBRARY_PATH="$INSTALL_PREFIX/lib:$INSTALL_PREFIX/opt/toxcore/lib:$INSTALL_PREFIX/opt/openal-soft/lib:$INSTALL_PREFIX/opt/freealut/lib:${LIBRARY_PATH:-}"
         ;;
     Linux)
         if command -v apt-get >/dev/null 2>&1; then
@@ -65,11 +68,12 @@ case "$(uname -s)" in
         ;;
 esac
 
-make -C "$ROOT_DIR" -j"$JOBS" ENABLE_RELEASE=1
+make -C "$ROOT_DIR" clean
+make -C "$ROOT_DIR" -j"$JOBS" ENABLE_RELEASE=1 DISABLE_X11=1
 if [ -n "$INSTALL_PREFIX" ]; then
     make -C "$ROOT_DIR" install ENABLE_RELEASE=1 PREFIX="$INSTALL_PREFIX"
 else
     run_as_root make -C "$ROOT_DIR" install ENABLE_RELEASE=1
 fi
 
-printf '\nNexonChat è stato installato. Avvialo con: nexonchat\n'
+printf '\nNexonChat è stato installato. Puoi avviarlo con: nexonchat, nexon oppure chat\n'

@@ -3,6 +3,8 @@ install: $(BUILD_DIR)/nexonchat
 	@echo "Installing NexonChat executable"
 	@mkdir -p $(abspath $(DESTDIR)/$(BINDIR))
 	@install -m 0755 $(BUILD_DIR)/nexonchat $(abspath $(DESTDIR)/$(BINDIR)/nexonchat)
+	@ln -sf nexonchat $(abspath $(DESTDIR)/$(BINDIR)/nexon)
+	@ln -sf nexonchat $(abspath $(DESTDIR)/$(BINDIR)/chat)
 	
 	@echo "Installing desktop file"
 	@mkdir -p $(abspath $(DESTDIR)/$(APPDIR))

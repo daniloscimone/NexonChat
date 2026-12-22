@@ -2,6 +2,8 @@
 uninstall:
 	@echo "Removing NexonChat executable"
 	@rm -f $(abspath $(DESTDIR)/$(BINDIR)/nexonchat)
+	@rm -f $(abspath $(DESTDIR)/$(BINDIR)/nexon)
+	@rm -f $(abspath $(DESTDIR)/$(BINDIR)/chat)
 	
 	@echo "Removing desktop file"
 	@rm -f $(abspath $(DESTDIR)/$(APPDIR)/$(DESKFILE))

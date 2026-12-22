@@ -2,7 +2,16 @@
 # This assumes the use of Homebrew. Change the paths if using MacPorts or Fink.
 
 BREW_PREFIX = $(shell brew --prefix 2>/dev/null)
-export PKG_CONFIG_PATH := /usr/lib/pkgconfig:$(BREW_PREFIX)/lib/pkgconfig:$(BREW_PREFIX)/opt/libconfig/lib/pkgconfig:/opt/X11/lib/pkgconfig
+BREW_PC_PATHS = $(BREW_PREFIX)/lib/pkgconfig
+BREW_PC_PATHS += $(BREW_PREFIX)/opt/toxcore/lib/pkgconfig
+BREW_PC_PATHS += $(BREW_PREFIX)/opt/libconfig/lib/pkgconfig
+BREW_PC_PATHS += $(BREW_PREFIX)/opt/openal-soft/lib/pkgconfig
+BREW_PC_PATHS += $(BREW_PREFIX)/opt/freealut/lib/pkgconfig
+BREW_PC_PATHS += $(BREW_PREFIX)/opt/curl/lib/pkgconfig
+BREW_PC_PATHS += $(BREW_PREFIX)/opt/libnotify/lib/pkgconfig
+export PKG_CONFIG_PATH := $(subst $(eval) $(eval),:,$(strip $(BREW_PC_PATHS))):/usr/lib/pkgconfig:/opt/X11/lib/pkgconfig
+export CPATH := $(BREW_PREFIX)/include:$(BREW_PREFIX)/opt/toxcore/include:$(BREW_PREFIX)/opt/openal-soft/include:$(BREW_PREFIX)/opt/freealut/include:$(CPATH)
+export LIBRARY_PATH := $(BREW_PREFIX)/lib:$(BREW_PREFIX)/opt/toxcore/lib:$(BREW_PREFIX)/opt/openal-soft/lib:$(BREW_PREFIX)/opt/freealut/lib:$(LIBRARY_PATH)
 
 LIBS := $(filter-out ncursesw, $(LIBS))
 

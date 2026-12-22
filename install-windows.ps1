@@ -33,10 +33,12 @@ cd "$HOME/NexonChat"
 git pull --ff-only
 make -j"$(nproc)" ENABLE_RELEASE=1
 sudo make install ENABLE_RELEASE=1
+sudo ln -sf nexonchat /usr/local/bin/nexon
+sudo ln -sf nexonchat /usr/local/bin/chat
 '
 
 if ($LASTEXITCODE -ne 0) {
     Fail "NexonChat installation inside WSL failed."
 }
 
-Write-Host "NexonChat 1.0.1 installed in Ubuntu WSL. Start it with: wsl -d Ubuntu -- nexonchat"
+Write-Host "NexonChat 1.0.1 installed in Ubuntu WSL. Start it with: chat, nexon, or nexonchat"
