@@ -33,6 +33,14 @@ sudo make install
 
 The installed executable is available under all three commands: `nexonchat`, `nexon`, and `chat`. These names are symlinks to the same binary.
 
+To uninstall NexonChat on macOS or Linux, run:
+
+```sh
+./uninstall.sh
+```
+
+Personal Tox profiles and chat logs are preserved.
+
 #### Documentation
 Run `make doc` in the build directory after editing the asciidoc files to regenerate the manpages.<br />
 **Note for developers**: asciidoc files and generated manpages will need to be committed together.<br />

@@ -25,7 +25,7 @@ On macOS (with [Homebrew](https://brew.sh)), Debian/Ubuntu, or Arch Linux, run t
 
 The script installs the required build dependencies, compiles NexonChat in release mode, and installs it on the system. On macOS it disables X11 focus tracking and X11 video calls; native macOS video support remains a work in progress. After installation, launch NexonChat with `nexonchat`, `nexon`, or `chat`. It may ask for an administrator password. For manual builds and other Linux distributions, see the [installation instructions](INSTALL.md).
 
-NexonChat currently has no native Windows support. An experimental PowerShell installer for WSL is available at [`install-windows.ps1`](install-windows.ps1); it does not produce a native `.exe` and requires Windows 10/11 with virtualization enabled. A native `.exe` will require porting the application and its dependencies to Windows.
+NexonChat currently has no native Windows support. An experimental PowerShell installer for WSL is available at [`install-windows.ps1`](install-windows.ps1), and [`uninstall-windows.ps1`](uninstall-windows.ps1) removes it from WSL; it does not produce a native `.exe` and requires Windows 10/11 with virtualization enabled. A native `.exe` will require porting the application and its dependencies to Windows.
 
 ## Usage
 
@@ -43,6 +43,14 @@ nexonchat
 nexon
 chat
 ```
+
+To uninstall NexonChat on macOS or Linux:
+
+```sh
+./uninstall.sh
+```
+
+The uninstaller removes NexonChat, aliases, desktop files, and man pages. It does not delete Tox profiles or chat logs.
 
 NexonChat uses keyboard shortcuts and slash commands. Use `Ctrl+O` and `Ctrl+P` to switch between windows, `/add {ADDRESS}` to add a contact, and `/help` to see the available commands and shortcuts.
 
